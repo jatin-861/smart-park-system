@@ -1,5 +1,5 @@
 {
-  "name": "romain-client",
+  "name": "smart-park-client",
   "version": "1.0.0",
   "description": "Client-end application for Smart city Hackathon submission",
   "main": "app.js",
@@ -7,7 +7,7 @@
     "start": "node app.js",
     "test": "nodemon app.js"
   },
-  "author": "Kailash Hari",
+  "author": "Jatin Basantani",
   "license": "ISC",
   "dependencies": {
     "axios": "^0.24.0",

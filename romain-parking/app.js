@@ -12,16 +12,20 @@ const https = require('https');
 const { log } = require('util');
 const app = express();
 const uri = process.env.MONGOURL;
-mongoose.connect(uri, {
-        useNewUrlParser: true,
-        useUnifiedTopology: true
-    })
-    .then((result) => {
-        app.listen(process.env.PORT||3000, () => {
-            // console.log('Secure server started on port 3000');
-        });
-    })
-    .catch((err) => console.log(err));
+if (uri) {
+    mongoose.connect(uri, {
+            useNewUrlParser: true,
+            useUnifiedTopology: true
+        })
+        .then((result) => console.log("Connected to MongoDB"))
+        .catch((err) => console.log(err));
+} else {
+    console.log("No MONGOURL provided, skipping DB connection. Starting server anyway...");
+}
+
+app.listen(process.env.PORT||3000, () => {
+    console.log('Server started on port 3000');
+});
 const db = mongoose.connection;
 db.on("error", console.error.bind(console, "connection error: "));
 db.once("open", function () {
